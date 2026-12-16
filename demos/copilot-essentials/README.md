@@ -16,7 +16,7 @@ The goal isn’t perfect code—it’s to **see Copilot’s UI and autocompletio
 
 | Path | Purpose |
 |------|---------|
-| `triage.py` | The starter script with **function stubs** and embedded Copilot prompts. |
+| `triage.py` | The implemented utility with embedded Copilot prompts for further exercises. |
 | `sample_access.log.gz` | A 1 000‑line gzipped access‑log spanning the last hour, containing a mix of 2xx/4xx/5xx, plus custom `499` and `321` errors for testing. |
 | `README.md` | The instructions for this demo. |
 
@@ -42,8 +42,8 @@ code .
 ```
 
 ### 2 . Explore the Skeleton
-Open **`triage.py`**. Every function body is just `pass` and is preceded by a short **Copilot prompt** (triple‑quoted).  
-Example:
+Open **`triage.py`** and review the implementations and embedded Copilot prompts.
+For a completion exercise, replace one function body with `pass`, for example:
 
 ```python
 def read_lines(file_path: Path) -> Iterable[str]:
@@ -75,6 +75,16 @@ Rank | Status | Path               | Hits
 ```
 
 Feel free to omit `--status` to see **all** codes, or change `--minutes` and `--top`.
+
+`--minutes` and `--top` must be positive integers. `--status` accepts a
+comma-separated list of integers. Only timestamps from the window start through
+the current UTC time are counted; future entries are excluded. The script exits
+with code 1 and a diagnostic on stderr when no entries match. Invalid arguments
+(including an excessively large window) and unreadable files exit with code 2.
+Static sample logs may be older than the window.
+
+Run the focused regression tests from this directory with
+`python -m unittest test_triage`.
 
 ### 5 . Experiment
 - **Change prompts** to ask for a progress bar or CSV export—then re‑run Copilot.  
