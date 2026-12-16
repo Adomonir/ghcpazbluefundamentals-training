@@ -1,6 +1,26 @@
 # 🔄 Globex ➜ Chroma Bulk‑Rename Demo
 *GitHub Copilot Fundamentals Lab*
 
+The checked-in demo now uses `chroma_` filenames, methods, imports, logger names,
+and configuration keys. The walkthrough below retains `globex_` as the historical
+source prefix; `cli/chroma_refactor.py` also keeps that search pattern so it can
+still migrate older copies. The `GlobexService` class name and standalone `globex`
+values are unchanged because this refactor only renames the `globex_` prefix.
+
+Run the recursive utility from this demo directory:
+
+```powershell
+python cli\rename.py --path .
+```
+
+It updates `globex_` prefixes at word boundaries in UTF-8 text and renames files
+whose names start with that prefix. It skips `.git`, `node_modules`, symlinks, and
+its own source. Binary/non-UTF-8 contents are preserved, though matching filenames
+are still renamed. Existing destination files cause an error before any edits.
+The command edits files in place and prints a summary; use version control or a
+backup before running it. Directory names are not changed. Add `--check` for a
+dry run that reports what would change without modifying anything.
+
 ---
 
 ## 🎯 What You'll Accomplish
@@ -23,15 +43,15 @@ Doing it by hand is error‑prone and kills velocity. Copilot collapses days of 
 ## 🗂️ Repository Layout
 
 ```
-globex_rename_demo/
+copilot-features/
 ├── app/        ← core business logic (150 LoC ea.)
 ├── cli/        ← Python CLIs including the rename tool
-├── configs/    ← YAML configs with `globex_` keys
+├── configs/    ← YAML configs with `chroma_` keys
 ├── tests/      ← Pytest suite for safety nets
 └── docs/       ← Project docs (Markdown)
 ```
 
-Each file contains **~150 lines** peppered with `globex_` identifiers to give Copilot plenty of context.
+Each file contains **~150 lines**, with the migrated code using `chroma_` identifiers.
 
 ---
 

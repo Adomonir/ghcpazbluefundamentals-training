@@ -5,7 +5,7 @@ Its main purpose is to demonstrate bulk renaming operations.
 
 """
 import logging
-logger = logging.getLogger("globex_demo")
+logger = logging.getLogger("chroma_demo")
 
 """Utility to perform bulk rename from 'globex_' to 'chroma_'.
 
@@ -31,7 +31,7 @@ Its main purpose is to demonstrate bulk renaming operations.
 
 """
 import logging
-logger = logging.getLogger("globex_demo")
+logger = logging.getLogger("chroma_demo")
 
 """Utility to perform bulk rename from 'globex_' to 'chroma_'.
 
@@ -57,7 +57,7 @@ Its main purpose is to demonstrate bulk renaming operations.
 
 """
 import logging
-logger = logging.getLogger("globex_demo")
+logger = logging.getLogger("chroma_demo")
 
 """Utility to perform bulk rename from 'globex_' to 'chroma_'.
 
@@ -83,7 +83,7 @@ Its main purpose is to demonstrate bulk renaming operations.
 
 """
 import logging
-logger = logging.getLogger("globex_demo")
+logger = logging.getLogger("chroma_demo")
 
 """Utility to perform bulk rename from 'globex_' to 'chroma_'.
 
